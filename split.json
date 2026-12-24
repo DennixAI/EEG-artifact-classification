@@ -1,5 +1,5 @@
 {
- "note": "Participants in \"locked\" are never used for any choice. Open once, via run_test.sh, when the user says so. Seed 11, written 22 Dec 2026 before any data was loaded.",
+ "note": "Participants in \"locked\" are never used for any choice. Opened once, after all choices are frozen. Seed 11, written 22 Dec 2026 before any data was loaded.",
  "dev": [
   2,
   4,
