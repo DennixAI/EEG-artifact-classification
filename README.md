@@ -7,12 +7,20 @@ The approach is deliberately simple: on an open, hand-annotated dataset, 23 hand
 then a standard classifier. Every result is
 measured on people held out from training.
 
-**Headline results** (14 artifact types, scored the way the dataset's authors score):
+**Headline result.** A vote of three simple models (hand-made measures, sensor covariance geometry, and MiniRocket
+random convolutions) classifies the 14 artifact types with **92.2 % accuracy and 0.855 balanced accuracy on 10 people
+never used for any choice** (95 % intervals 88.8–95.5 % and 0.824–0.888). The model was frozen before those people were
+read, and the test was run once. The dataset's authors report 79.7 % accuracy for their CNN-Transformer.
+Everything trains in minutes on a laptop.
+
+**How we got there** (14 artifact types, scored the way the dataset's authors score):
 - An SVM on the 23 measures reaches **78.7 % accuracy**. The authors report **79.7 %** for their CNN-Transformer.
 - Adding 8 measures designed for tongue and swallow lifts it to **80.2 %** (balanced accuracy 0.711 → 0.748,
   up in 5 of 5 folds). Swallow recall rises from 0.42 to 0.56.
 - On the same people and folds, CNN-Transformers trained on the raw signal reach 70.7 % (replica of the authors'
   model) and 75.1–76.0 % (an improved version). The SVM wins in 4–5 of 5 folds.
+- Adding a covariance encoding and MiniRocket and letting the three models vote reaches 91.3 % on the development
+  people, and 92.2 % on the locked people.
 
 ## Data
 
@@ -24,7 +32,8 @@ Annotation coverage is incomplete: swallow is marked in 73 of 180 runs and tongu
 therefore never used as a "no artifact" class.
 
 **Split.** [`split.json`](split.json) was fixed before any data was read (seed 11): 20 development people and 10 locked
-people. The locked test has **not** been run; every number below comes from the 20 development people.
+people. The locked people were read once, for the final test of the frozen vote ([below](#locked-test)). Every other
+number comes from the 20 development people.
 
 ## Method
 
@@ -158,6 +167,72 @@ What this shows:
 Per-fold scores, per-type recalls and training curves are in [`results/compare_v2.json`](results/compare_v2.json) and
 [`results/cnn_results.json`](results/cnn_results.json).
 
+## A three-way vote
+
+The prototypes are in [`vote/`](vote/), with every attempt, failures included, in [`vote/LOG.md`](vote/LOG.md). Each
+plan was written there before it was run. All use the authors' 3-s windows, 14 types, and the fixed folds.
+
+**Raw windows at 500 Hz.** `vote/windows500.py` cuts the same windows from the raw recordings at 500 Hz (0.1–240 Hz,
+notches at 50/100/150/200 Hz), stored as float16 of µV ÷ 16 so that extreme values stay finite.
+
+**What failed:**
+
+| Idea | Balanced accuracy (reference 0.766) | Why it failed |
+|---|---|---|
+| One detector per component (blink, eyebrow, tongue, …), composed into the 14 types | 0.671–0.746 | Combination errors are not a data shortage. The weaker part does not show under the stronger one. |
+| Band power above 100 Hz | 0.765 | A muscle that is loud above 100 Hz is loud below it too |
+| Covariance alone | 0.724–0.733 | Accuracy rises to 0.845, but 10,620 inputs against 153 swallow windows cost the rare types |
+
+**What worked.** Three logistic regressions, each on a different view of the window, averaging their probabilities:
+1. **Measures:** the 31 calm-normalised measures (set B above).
+2. **Covariance geometry:** sensor covariance in 6 bands (1–4, 4–8, 8–13, 13–30, 30–100, 105–240 Hz). Each run is
+   re-centred on the Riemannian mean of its own eyes-open rest, then projected to the tangent space.
+3. **MiniRocket** (Dempster et al. 2021): 9,240 random-convolution features of the time course. The input is the 59
+   sensors at 125 Hz, divided by their rest level, plus 6 muscle envelopes (20–100 Hz). This is what the other two
+   lack: the shape over time, e.g. a quick blink vs a step-like eye movement.
+
+| Model (development people, 5 folds) | Accuracy | Balanced accuracy | Macro F1 | Folds better than measures |
+|---|---|---|---|---|
+| Measures (logistic regression) | 0.802 ± 0.040 | 0.766 | 0.704 | |
+| Covariance | 0.845 ± 0.040 | 0.733 | 0.721 | 2/5 |
+| MiniRocket | 0.871 ± 0.028 | 0.804 | 0.787 | 4/5 |
+| Vote: measures + covariance | 0.877 ± 0.042 | 0.808 | 0.785 | 5/5 |
+| **Vote: all three** | **0.913 ± 0.030** | **0.857** | **0.843** | **5/5** |
+
+The three are strong on different types (covariance on eyebrow, blink and head movement; the measures on swallow;
+MiniRocket on tongue and eye movements), so their votes complement each other.
+
+**Leak checks** ([`results/vote/leakcheck.json`](results/vote/leakcheck.json)):
+- **Shuffled labels:** balanced accuracy falls to 0.076 (chance 0.071).
+- **What follows the event inside its window:** for short events much of the 3-s window comes after the event ends.
+  In no window is it a *different* artifact type: it is rest or another repetition of the same type. So the model
+  cannot read the next step of the protocol. It can use the rhythm of cued repetitions, which is real signal but
+  specific to this cued protocol (the authors' network sees the same windows).
+
+### Locked test
+
+The vote was frozen in [`vote/FROZEN_vote.md`](vote/FROZEN_vote.md) before the locked people were read. A dry run on
+development fold 0 reproduced the cross-validation exactly. [`vote/run_test_vote.sh`](vote/run_test_vote.sh) then
+opened the test once. It recorded file hashes in [`vote/TEST_OPENED_vote`](vote/TEST_OPENED_vote); the repository
+copies differ from those only in file paths and comments. The model was trained on all 20 development people and
+scored on the 10 locked people (5,173 windows). Nothing was changed afterwards.
+
+| Model (10 locked people) | Accuracy (95 % CI over people) | Balanced accuracy (95 % CI) | Macro F1 |
+|---|---|---|---|
+| **Vote (frozen claim)** | **0.922 [0.888, 0.955]** | **0.855 [0.824, 0.888]** | **0.843** |
+| MiniRocket alone | 0.859 [0.790, 0.919] | 0.798 [0.734, 0.848] | 0.779 |
+| Covariance alone | 0.872 [0.820, 0.920] | 0.749 [0.710, 0.807] | 0.727 |
+| Measures, logistic regression | 0.814 [0.770, 0.860] | 0.719 [0.671, 0.771] | 0.669 |
+| Measures, SVM | 0.820 | 0.702 | 0.676 |
+
+- The development estimate held: 0.913 → 0.922 accuracy, 0.857 → 0.855 balanced accuracy.
+- The vote beats the measures alone in 8 of 10 people.
+- **Recall:** tongue 0.995, horizontal eye movement 1.00, chew 0.97, head nod 0.97, blink 0.96, eyebrow 0.95.
+  Weak: swallow 0.51 (the measures alone get 0.67) and tongue + eyebrow 0.21. Both have few locked windows (49 and
+  149), so these recalls are noisy.
+- The authors' 79.7 % is a 5-fold average over all 30 people, so it is not the same test. Both are scores on people
+  unseen in training.
+
 ## Limits
 
 - The artifacts are cued and exaggerated, recorded in a lab. Everyday artifacts are smaller and overlap.
@@ -165,7 +240,8 @@ Per-fold scores, per-type recalls and training curves are in [`results/compare_v
 - One dataset from one lab, 30 young adults. It is not pooled with other data.
 - The authors' 79.7 % is taken from the paper's summary. Their exact averaging was not checked.
 - The new measures were designed knowing tongue and swallow were the weak types (but not tuned on scores).
-- All numbers are from development people. The 10 locked people are still unseen.
+- Only the frozen vote was tested on the locked people. All other numbers are development scores, and the locked
+  people are now spent: any further change needs new data to be tested honestly.
 
 ## Reproduce
 
@@ -178,11 +254,26 @@ python compare_authors.py      # results/compare_authors.json
 python features_v2.py          # data/features_v2.parquet (new and generic measures, development people only)
 python compare_v2.py           # results/compare_v2.json
 python cnn_train.py --seeds=1  # results/cnn_results.json (GPU; reads data/raw125 and data/events from prep.py)
+
+cd vote
+python windows500.py           # data/win500/ (500 Hz windows, development people, ~2.4 GB)
+python build_encodings.py      # data/cache/ (high bands, covariances)
+python build_mr_input.py       # data/cache/mr_input.npy (MiniRocket input)
+python components.py           # results/vote/components.json (component detectors)
+python score_p2p3.py           # results/vote/p2p3.json (high bands, covariance)
+python score_p5p6.py           # results/vote/p5p6.json (MiniRocket and votes)
+python leakcheck.py            # results/vote/leakcheck.json
+python final_test.py --dry-run # results/vote/dryrun_test.json (frozen pipeline on development fold 0)
 ```
+
+The locked test (`run_test_vote.sh`) refuses to run again because `TEST_OPENED_vote` exists. To reproduce it,
+delete that file. It streams the 10 locked people's recordings (about 9 GB) and scores them.
 
 `prep.py`, `windows_authors.py` and `features_v2.py` stream about 25 GB of raw recordings. They were run on a Kaggle
 CPU kernel (`PREP_WORKERS` sets the number of parallel processes). `cnn_train.py` ran on one Kaggle T4 GPU in under an hour
-for the three variants. The classification steps take a few minutes on a laptop.
+for the three variants. The classification steps take a few minutes on a laptop. Everything in `vote/` after
+`windows500.py` ran on a laptop (Apple M2 Max): about 7 minutes to build the encodings, about a minute per fold
+for the vote, and MiniRocket transforms all windows in about 20 s on the Apple GPU.
 
 ## Files
 
@@ -199,9 +290,12 @@ for the three variants. The classification steps take a few minutes on a laptop.
 | `split.json` | Development and locked people |
 | `PROTOCOL.md` | Plan written before modelling |
 | `PROTOCOL_new_measures.md` | Design of the new measures, written before computing them |
-| `results/` | All scores, per-person results and confusion matrices |
+| `vote/` | The three-way vote: 500 Hz windows, encodings, prototypes, leak checks, frozen claim, locked test, `LOG.md` |
+| `results/` | All scores, per-person results and confusion matrices; `results/vote/` for the vote and the locked test |
 
 ## Credits
 
+- MiniRocket: Dempster, Schmidt and Webb, *MiniRocket*, KDD 2021 (reimplemented here in PyTorch).
+- Riemannian geometry: [pyRiemann](https://github.com/pyRiemann/pyRiemann).
 - Data and reference model: the PhysioMotion Artifact authors ([dataset](https://openneuro.org/datasets/ds006386),
   [code](https://github.com/JiangweiYu221/PhysioMotion_Artifact)).

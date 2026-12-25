@@ -1,0 +1,179 @@
+{
+ "mode": "dry-run (fold 0 of development)",
+ "best_params": {
+  "B LR": {
+   "logisticregression__C": 0.1
+  },
+  "P2b LR": {
+   "logisticregression__C": 0.1
+  },
+  "P6 MiniRocket": {
+   "logisticregression__C": 0.001
+  }
+ },
+ "n_test": 2306,
+ "results": {
+  "B LR": {
+   "acc": 0.7220294882914137,
+   "bacc": 0.7262766520506709,
+   "f1": 0.653330222837241,
+   "acc_ci": [
+    0.679,
+    0.815
+   ],
+   "bacc_ci": [
+    0.708,
+    0.789
+   ],
+   "per_person_bacc": {
+    "13": 0.7667907041359054,
+    "14": 0.7643571277447502,
+    "25": 0.6808323508038258,
+    "27": 0.7325820324276061
+   },
+   "recall": {
+    "blink": 0.81,
+    "hor_eyem": 1.0,
+    "ver_eyem": 0.939,
+    "hor_headm": 0.601,
+    "ver_headm": 0.788,
+    "chew": 0.899,
+    "swallow": 0.625,
+    "tongue": 0.73,
+    "eyebrow": 0.517,
+    "blink_hor_headm": 0.629,
+    "blink_ver_headm": 0.828,
+    "blink_eyebrow": 0.705,
+    "tongue_eyebrow": 0.285,
+    "swallow_eyebrow": 0.812
+   }
+  },
+  "P2b LR": {
+   "acc": 0.7679965307892455,
+   "bacc": 0.6993399511960998,
+   "f1": 0.6679066019650147,
+   "acc_ci": [
+    0.653,
+    0.919
+   ],
+   "bacc_ci": [
+    0.651,
+    0.758
+   ],
+   "per_person_bacc": {
+    "13": 0.789198117354811,
+    "14": 0.6400467109957035,
+    "25": 0.6615211962604638,
+    "27": 0.7511520166192562
+   },
+   "recall": {
+    "blink": 0.873,
+    "hor_eyem": 0.895,
+    "ver_eyem": 0.818,
+    "hor_headm": 0.899,
+    "ver_headm": 0.888,
+    "chew": 0.927,
+    "swallow": 0.344,
+    "tongue": 0.384,
+    "eyebrow": 0.932,
+    "blink_hor_headm": 0.921,
+    "blink_ver_headm": 0.69,
+    "blink_eyebrow": 0.782,
+    "tongue_eyebrow": 0.064,
+    "swallow_eyebrow": 0.375
+   }
+  },
+  "P6 MiniRocket": {
+   "acc": 0.8456201214223764,
+   "bacc": 0.8260006371509567,
+   "f1": 0.8080704867573274,
+   "acc_ci": [
+    0.762,
+    0.938
+   ],
+   "bacc_ci": [
+    0.751,
+    0.893
+   ],
+   "per_person_bacc": {
+    "13": 0.8686852202605645,
+    "14": 0.8853260731436445,
+    "25": 0.719703104083357,
+    "27": 0.9060582117612007
+   },
+   "recall": {
+    "blink": 0.896,
+    "hor_eyem": 1.0,
+    "ver_eyem": 0.924,
+    "hor_headm": 0.791,
+    "ver_headm": 0.938,
+    "chew": 0.976,
+    "swallow": 0.75,
+    "tongue": 0.968,
+    "eyebrow": 0.773,
+    "blink_hor_headm": 0.96,
+    "blink_ver_headm": 0.816,
+    "blink_eyebrow": 0.679,
+    "tongue_eyebrow": 0.343,
+    "swallow_eyebrow": 0.75
+   }
+  },
+  "vote (frozen claim)": {
+   "acc": 0.8560277536860365,
+   "bacc": 0.8326944265443926,
+   "f1": 0.803379988201015,
+   "acc_ci": [
+    0.785,
+    0.951
+   ],
+   "bacc_ci": [
+    0.781,
+    0.896
+   ],
+   "per_person_bacc": {
+    "13": 0.9195135746606334,
+    "14": 0.8554161471588309,
+    "25": 0.7492614500080043,
+    "27": 0.8947348833432578
+   },
+   "recall": {
+    "blink": 0.911,
+    "hor_eyem": 1.0,
+    "ver_eyem": 0.924,
+    "hor_headm": 0.886,
+    "ver_headm": 0.975,
+    "chew": 0.964,
+    "swallow": 0.625,
+    "tongue": 0.789,
+    "eyebrow": 0.957,
+    "blink_hor_headm": 0.947,
+    "blink_ver_headm": 0.897,
+    "blink_eyebrow": 0.795,
+    "tongue_eyebrow": 0.238,
+    "swallow_eyebrow": 0.75
+   }
+  },
+  "B SVM (reference)": {
+   "acc": 0.7445793581960104,
+   "bacc": 0.7124576865839057,
+   "f1": 0.6669386087491578,
+   "recall": {
+    "blink": 0.836,
+    "hor_eyem": 1.0,
+    "ver_eyem": 0.894,
+    "hor_headm": 0.652,
+    "ver_headm": 0.675,
+    "chew": 0.927,
+    "swallow": 0.375,
+    "tongue": 0.724,
+    "eyebrow": 0.778,
+    "blink_hor_headm": 0.55,
+    "blink_ver_headm": 0.908,
+    "blink_eyebrow": 0.667,
+    "tongue_eyebrow": 0.238,
+    "swallow_eyebrow": 0.75
+   }
+  }
+ },
+ "vote_vs_B_LR_people_better": "4/4"
+}

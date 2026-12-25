@@ -1,0 +1,379 @@
+{
+ "folds": [
+  {
+   "fold": 0,
+   "test_people": [
+    13,
+    14,
+    25,
+    27
+   ],
+   "results": {
+    "svm multiclass": {
+     "acc": 0.7445793581960104,
+     "bacc": 0.7124576865839057,
+     "f1": 0.6669386087491578,
+     "combo_err": 274
+    },
+    "svm components": {
+     "acc": 0.7506504770164788,
+     "bacc": 0.6436735642732522,
+     "f1": 0.6338564851731576,
+     "combo_err": 291
+    },
+    "svm product": {
+     "acc": 0.7701647875108413,
+     "bacc": 0.6737658216175954,
+     "f1": 0.657950083377158,
+     "combo_err": 274
+    },
+    "svm multiclass bal": {
+     "acc": 0.7059843885516045,
+     "bacc": 0.709861744444809,
+     "f1": 0.6359077842288053,
+     "combo_err": 280
+    },
+    "svm components bal": {
+     "acc": 0.696877710320902,
+     "bacc": 0.6492465709033469,
+     "f1": 0.6003337659100486,
+     "combo_err": 353
+    },
+    "svm product bal": {
+     "acc": 0.722896790980052,
+     "bacc": 0.6958891641707244,
+     "f1": 0.6394557323644141,
+     "combo_err": 293
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "test_people": [
+    4,
+    11,
+    23,
+    28
+   ],
+   "results": {
+    "svm multiclass": {
+     "acc": 0.7951434878587197,
+     "bacc": 0.7639794879861508,
+     "f1": 0.6992229090672465,
+     "combo_err": 199
+    },
+    "svm components": {
+     "acc": 0.8264900662251655,
+     "bacc": 0.7163402216167214,
+     "f1": 0.701276289677001,
+     "combo_err": 194
+    },
+    "svm product": {
+     "acc": 0.8375275938189846,
+     "bacc": 0.7552546727666807,
+     "f1": 0.7268969907026749,
+     "combo_err": 181
+    },
+    "svm multiclass bal": {
+     "acc": 0.7408388520971303,
+     "bacc": 0.7519968295827875,
+     "f1": 0.6541835050746305,
+     "combo_err": 245
+    },
+    "svm components bal": {
+     "acc": 0.8097130242825608,
+     "bacc": 0.7621529305953071,
+     "f1": 0.6987847881337144,
+     "combo_err": 226
+    },
+    "svm product bal": {
+     "acc": 0.7841059602649006,
+     "bacc": 0.762698880345056,
+     "f1": 0.6806940877394793,
+     "combo_err": 237
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "test_people": [
+    7,
+    9,
+    24,
+    26
+   ],
+   "results": {
+    "svm multiclass": {
+     "acc": 0.8211805555555556,
+     "bacc": 0.7668676013700445,
+     "f1": 0.7284178209986075,
+     "combo_err": 153
+    },
+    "svm components": {
+     "acc": 0.8485243055555556,
+     "bacc": 0.7109267827513633,
+     "f1": 0.707239044849476,
+     "combo_err": 141
+    },
+    "svm product": {
+     "acc": 0.8576388888888888,
+     "bacc": 0.7314193452133004,
+     "f1": 0.7248788110618888,
+     "combo_err": 122
+    },
+    "svm multiclass bal": {
+     "acc": 0.7999131944444444,
+     "bacc": 0.7742846555864417,
+     "f1": 0.7105561211652551,
+     "combo_err": 169
+    },
+    "svm components bal": {
+     "acc": 0.8211805555555556,
+     "bacc": 0.7463396311267341,
+     "f1": 0.706090685437087,
+     "combo_err": 195
+    },
+    "svm product bal": {
+     "acc": 0.8268229166666666,
+     "bacc": 0.769323306620074,
+     "f1": 0.7234611243236053,
+     "combo_err": 159
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "test_people": [
+    2,
+    6,
+    17,
+    18
+   ],
+   "results": {
+    "svm multiclass": {
+     "acc": 0.8168273444347064,
+     "bacc": 0.6958795804048694,
+     "f1": 0.6735300352153716,
+     "combo_err": 158
+    },
+    "svm components": {
+     "acc": 0.8006134969325154,
+     "bacc": 0.6309603062603607,
+     "f1": 0.6476210384121852,
+     "combo_err": 175
+    },
+    "svm product": {
+     "acc": 0.8207712532865907,
+     "bacc": 0.6727617429528792,
+     "f1": 0.6811277451415151,
+     "combo_err": 150
+    },
+    "svm multiclass bal": {
+     "acc": 0.8054338299737073,
+     "bacc": 0.702454356565187,
+     "f1": 0.661924309395066,
+     "combo_err": 169
+    },
+    "svm components bal": {
+     "acc": 0.7957931638913234,
+     "bacc": 0.6724985987631238,
+     "f1": 0.6439324477044891,
+     "combo_err": 187
+    },
+    "svm product bal": {
+     "acc": 0.8137598597721297,
+     "bacc": 0.6995333741488895,
+     "f1": 0.6687954279980276,
+     "combo_err": 161
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "test_people": [
+    8,
+    10,
+    21,
+    30
+   ],
+   "results": {
+    "svm multiclass": {
+     "acc": 0.8304042179261862,
+     "bacc": 0.79883672725044,
+     "f1": 0.7346340796320427,
+     "combo_err": 160
+    },
+    "svm components": {
+     "acc": 0.8629173989455184,
+     "bacc": 0.724340700290799,
+     "f1": 0.7425180557841609,
+     "combo_err": 164
+    },
+    "svm product": {
+     "acc": 0.8756590509666081,
+     "bacc": 0.7677279052447733,
+     "f1": 0.7726968180986038,
+     "combo_err": 135
+    },
+    "svm multiclass bal": {
+     "acc": 0.7948154657293497,
+     "bacc": 0.7937468884755213,
+     "f1": 0.7055997176271632,
+     "combo_err": 187
+    },
+    "svm components bal": {
+     "acc": 0.819859402460457,
+     "bacc": 0.7692362786501489,
+     "f1": 0.7105120001031786,
+     "combo_err": 217
+    },
+    "svm product bal": {
+     "acc": 0.8330404217926186,
+     "bacc": 0.8035139359328605,
+     "f1": 0.732647071237561,
+     "combo_err": 177
+    }
+   }
+  }
+ ],
+ "summary": {
+  "svm multiclass": {
+   "acc": 0.8016269927942357,
+   "acc_sd": 0.030783078606439918,
+   "bacc": 0.7476042167190821,
+   "f1": 0.7005486907324853,
+   "combo_err": 944,
+   "recall": {
+    "blink": 0.88,
+    "hor_eyem": 0.957,
+    "ver_eyem": 0.83,
+    "hor_headm": 0.769,
+    "ver_headm": 0.762,
+    "chew": 0.893,
+    "swallow": 0.562,
+    "tongue": 0.537,
+    "eyebrow": 0.779,
+    "blink_hor_headm": 0.806,
+    "blink_ver_headm": 0.8,
+    "blink_eyebrow": 0.843,
+    "tongue_eyebrow": 0.393,
+    "swallow_eyebrow": 0.582
+   }
+  },
+  "svm components": {
+   "acc": 0.8178391489350467,
+   "acc_sd": 0.039647210625428614,
+   "bacc": 0.6852483150384993,
+   "f1": 0.6865021827791962,
+   "combo_err": 965,
+   "recall": {
+    "blink": 0.968,
+    "hor_eyem": 0.934,
+    "ver_eyem": 0.694,
+    "hor_headm": 0.775,
+    "ver_headm": 0.8,
+    "chew": 0.918,
+    "swallow": 0.281,
+    "tongue": 0.6,
+    "eyebrow": 0.828,
+    "blink_hor_headm": 0.758,
+    "blink_ver_headm": 0.663,
+    "blink_eyebrow": 0.816,
+    "tongue_eyebrow": 0.251,
+    "swallow_eyebrow": 0.176
+   }
+  },
+  "svm product": {
+   "acc": 0.8323523148943828,
+   "acc_sd": 0.03617479032585715,
+   "bacc": 0.7201858975590458,
+   "f1": 0.7127100896763682,
+   "combo_err": 862,
+   "recall": {
+    "blink": 0.962,
+    "hor_eyem": 0.949,
+    "ver_eyem": 0.71,
+    "hor_headm": 0.765,
+    "ver_headm": 0.798,
+    "chew": 0.919,
+    "swallow": 0.32,
+    "tongue": 0.621,
+    "eyebrow": 0.857,
+    "blink_hor_headm": 0.797,
+    "blink_ver_headm": 0.748,
+    "blink_eyebrow": 0.84,
+    "tongue_eyebrow": 0.333,
+    "swallow_eyebrow": 0.33
+   }
+  },
+  "svm multiclass bal": {
+   "acc": 0.7693971461592473,
+   "acc_sd": 0.039275225626849555,
+   "bacc": 0.7464688949309493,
+   "f1": 0.673634287498184,
+   "combo_err": 1050,
+   "recall": {
+    "blink": 0.831,
+    "hor_eyem": 0.962,
+    "ver_eyem": 0.872,
+    "hor_headm": 0.697,
+    "ver_headm": 0.785,
+    "chew": 0.818,
+    "swallow": 0.68,
+    "tongue": 0.504,
+    "eyebrow": 0.726,
+    "blink_hor_headm": 0.783,
+    "blink_ver_headm": 0.819,
+    "blink_eyebrow": 0.828,
+    "tongue_eyebrow": 0.421,
+    "swallow_eyebrow": 0.703
+   }
+  },
+  "svm components bal": {
+   "acc": 0.7886847713021596,
+   "acc_sd": 0.046795484262319435,
+   "bacc": 0.7198948020077321,
+   "f1": 0.6719307374577035,
+   "combo_err": 1178,
+   "recall": {
+    "blink": 0.913,
+    "hor_eyem": 0.962,
+    "ver_eyem": 0.827,
+    "hor_headm": 0.76,
+    "ver_headm": 0.812,
+    "chew": 0.894,
+    "swallow": 0.458,
+    "tongue": 0.537,
+    "eyebrow": 0.57,
+    "blink_hor_headm": 0.771,
+    "blink_ver_headm": 0.738,
+    "blink_eyebrow": 0.855,
+    "tongue_eyebrow": 0.377,
+    "swallow_eyebrow": 0.527
+   }
+  },
+  "svm product bal": {
+   "acc": 0.7961251898952735,
+   "acc_sd": 0.040306145053145476,
+   "bacc": 0.7461917322435209,
+   "f1": 0.6890106887326175,
+   "combo_err": 1027,
+   "recall": {
+    "blink": 0.887,
+    "hor_eyem": 0.959,
+    "ver_eyem": 0.85,
+    "hor_headm": 0.742,
+    "ver_headm": 0.806,
+    "chew": 0.881,
+    "swallow": 0.536,
+    "tongue": 0.547,
+    "eyebrow": 0.693,
+    "blink_hor_headm": 0.787,
+    "blink_ver_headm": 0.802,
+    "blink_eyebrow": 0.877,
+    "tongue_eyebrow": 0.396,
+    "swallow_eyebrow": 0.626
+   }
+  }
+ }
+}
